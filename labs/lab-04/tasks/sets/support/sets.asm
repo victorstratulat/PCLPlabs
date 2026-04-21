@@ -21,23 +21,34 @@ main:
     PRINTF64 `%u\n\x0`, rbx ; print the second set
 
     ; TODO1: reunion of the two sets
-
+	or rax , rbx
+	PRINTF64 `%u\n\x0`, rax
 
     ; TODO2: adding an element to a set
 
+	or rax , 0xFF
+	PRINTF64 `%u\n\x0` , rax
 
     ; TODO3: intersection of the two sets
-
+	and rax , QWORD [SECOND_SET]
+	PRINTF64 `%u\n\x0`, rax
 
     ; TODO4: the complement of a set
 
+	not rax
+	and rax , 0xFFFFFFFF
+	PRINTF64 `%u\n\x0`, rax
 
     ; TODO5: removal of an element from a set
-
+    and rax , 0xFF
+	PRINTF64 `%u\n\x0` , rax
 
     ; TODO6: difference of two sets
-
-    xor rax, rax
+	not rbx
+	and rax , rbx
+	PRINTF64 `%u\n\x0`, rax
+    
+	xor rax, rax
 
     leave
     ret

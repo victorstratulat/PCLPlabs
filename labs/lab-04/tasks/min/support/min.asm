@@ -23,8 +23,13 @@ main:
                             ; DO NOT REMOVE/MODIFY THIS LINE
 
     ; TODO: find the minimum of the two numbers and store it in r9
-    PRINTF64 `%d\n\x0`, r9 ; print the minimum
-    xor rax, rax
+	cmp r9 , r10
+	jl print_res
+	xchg r9 , r10
+	jmp print_res
 
-    leave
-    ret
+
+print_res:
+	PRINTF64 `%d\n\x0`, r9
+	leave
+	ret

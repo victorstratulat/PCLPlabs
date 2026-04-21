@@ -20,17 +20,28 @@ main:
     mov rax, 2
     mov r8, 1
     cmp rax, r8
-    je print                        ; TODO1: rax > r8?
+    je print   
+    mov rax , 1                     ; TODO1: rax > r8?
     xor rax, rax
 
     leave
     ret
 
 print:
-    PRINTF64 `%s\n\x0`, myString
                                     ; TODO2.2: print "Hello, World!" N times
-                                    ; TODO2.1: print "Goodbye, World!"
-    xor rax, rax
+                                    ; TODO2.1: print "Goodbye, World!
+	xor rbx , rbx
+	cmp QWORD[N] , 0
+	jg loop
+	PRINTF64 `%s\n\x0` , goodbyeString
 
-    leave
-    ret
+loop:
+	PRINTF64 `%s\n\x0` , myString
+	inc rbx
+	cmp rbx , QWORD [N]
+	jl loop
+	PRINTF64 `%s\n\x0` , goodbyeString
+
+	xor rax , rax
+	leave
+	ret

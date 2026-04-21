@@ -14,7 +14,8 @@ main:
     PRINTF64 `the Carry Flag and the Overflow Flag are not active\n\x0`
     test al, al
     ;TODO: activate the Carry Flag and the Overflow Flag
-
+    add al , 1 ;carry bit
+	add al , al ; ;overflow
     jc cf_on
     jmp end
 

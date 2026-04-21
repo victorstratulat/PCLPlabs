@@ -27,9 +27,42 @@ main:
     mul bl
 
     ; Print result in hexa
+    ; NOTE: The `%hx` format specifier tells printf to print only the lower half
+    ; (lower 16 bits) of rax - i.e., the ax register - by treating the value as
+    ; a 16-bit unsigned short.
     PRINTF64 `Result is: 0x%hx\n\x0`, rax
 
-    ; TODO: Implement multiplication for dw, dd and dq data types.
+
+    ; Multiplication for dw
+    mov ax, word [num1_w]
+    mov bx, word [num2_w]
+    mul bx
+
+    ; Print result in hexa
+    ; NOTE: The `%hx` format specifier is used in the same way as in the
+    ; previous PRINTF64 statement, only now for both dx and ax registers
+    PRINTF64 `Result is: 0x%hx%04hx\n\x0`, rdx, rax
+
+
+    ; Multiplication for dd
+    mov eax, dword [num1_d]
+    mov ebx, dword [num2_d]
+    mul ebx
+
+    ; Print result in hexa
+    PRINTF64 `Result is: 0x%x%08x\n\x0`, rdx, rax
+
+
+    ; Multiplication for dq
+    mov rax, qword [num1_q]
+    mov rbx, qword [num2_q]
+    mul rbx
+
+    ; Print result in hexa
+    ; NOTE: For 64-bit multiplication, the 128-bit result is stored in rdx:rax
+    ; We use %lx format specifier for 64-bit long values
+    PRINTF64 `Result is: 0x%lx%016lx\n\x0`, rdx, rax
 
     leave
     ret
+

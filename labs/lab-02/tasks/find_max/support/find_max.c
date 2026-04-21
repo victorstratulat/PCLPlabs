@@ -9,27 +9,19 @@
 void *find_max(void *arr, int n, size_t element_size,
 				int (*compare)(const void *, const void *))
 {
-	void *max_elem = arr;
+	qsort(arr , n , element_size , compare);
 
-	(void) n;
-	(void) element_size;
-	(void) compare;
-
-	/**
-	 * TODO: Implement function
-	 */
-
-	return max_elem;
+	printf("%d\n", arr);
 }
 
 int compare(const void *a, const void *b)
 {
-	(void) a;
-	(void) b;
+	const int *A = a;
+	const int *B = b;
 
 	/**
 	 * TODO: Implement function
 	 */
 
-	return 0x69;
+	return (B - A);
 }

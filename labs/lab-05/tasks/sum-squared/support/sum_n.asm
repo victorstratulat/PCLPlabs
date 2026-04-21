@@ -16,11 +16,16 @@ main:
     xor rax, rax       ; Use rax to store the sum. Start from 0.
 
 add_to_sum:
-    add rax, rcx
-    loop add_to_sum    ; Decrement rcx. If not zero, add it to sum.
+    push rax           ; Save current sum on stack
+    mov rax, rcx       ; Move counter to rax
+    mul rax            ; Square the value (rax = rax * rax)
+    mov rdx, rax       ; Move squared value to rdx
+    pop rax            ; Restore sum from stack
+    add rax, rdx       ; Add squared value to sum
+    loop add_to_sum    ; Decrement rcx. If not zero, continue.
 
     mov rcx, [num]
-    PRINTF64 `Sum(%lu): %lu\n\x0`, rcx, rax
+    PRINTF64 `Sum of squares(%lu): %lu\n\x0`, rcx, rax
 
     leave
     ret

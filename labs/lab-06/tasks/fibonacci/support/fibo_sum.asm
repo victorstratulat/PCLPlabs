@@ -3,8 +3,7 @@
 %include "printf64.asm"
 
 section .data
-    N dq 9 ; DO NOT MODIFY THIS LINE EXCEPT FOR THE VALUE OF N!
-           ; compute the sum of the first N fibonacci numbers
+    N dq 9 ; compute the sum of the first N fibonacci numbers
     sum_print_format db "Sum first %ld fibonacci numbers is %ld", 10, 0
 
 section .text
@@ -15,23 +14,32 @@ main:
     mov rbp, rsp
     sub rsp, 8
 
+    ; The calling convention requires saving and restoring `rbx` if modified
     push rbx
 
-    ; TODO: calculate the sum of first N fibonacci numbers
-    ;       (f(0) = 0, f(1) = 1)
     xor rax, rax     ;store the sum in rax
+    mov rcx, [N]
+    mov rbx, 0
+    mov rdx, 1
 
-    ; Use the loop instruction
+calc_fibo:
+    add rax, rbx
+    add rbx, rdx
+    xchg rbx, rdx
+    ; The `xchg` above is equivalent to the following:
+    ; push rax
+    ; mov rax, rbx
+    ; mov rbx, rdx
+    ; mov rdx, rax
+    ; pop rax
+    loop calc_fibo
 
-    mov rdi, sum_print_format
-    mov rsi, [N]
-    mov rdx, rax
-    xor eax, eax     ; Required for variadic functions,
-                     ; AL = number of XMM args (0 here)
-    call printf
+    PRINTF64 `Sum first %ld fibonacci numbers is %ld\n\x0`, qword [N], rax
 
+    ; Restore the `rbx` that was previously saved
     pop rbx
-    add rsp, 8
+    add rsp, 8          ; Undo stack alignment
+
     xor rax, rax
     leave
     ret
